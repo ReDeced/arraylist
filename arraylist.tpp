@@ -10,7 +10,7 @@ template <typename T>
 ArrayList<T>::ArrayList(std::initializer_list<T> init) : value(), next(nullptr) {
     ArrayList<T>* current = this;
     for (const T& val : init) {
-        current->next = new ArrayList<T>{val, nullptr};
+        current->next = new ArrayList<T>(val, nullptr);
         current = current->next;
     }
 }
@@ -32,7 +32,7 @@ void ArrayList<T>::append(const T& val) {
     while (current->next != nullptr) {
         current = current->next;
     }
-    current->next = new ArrayList<T>{val, nullptr};
+    current->next = new ArrayList<T>(val, nullptr);
 }
 
 template <typename T>
@@ -46,7 +46,7 @@ void ArrayList<T>::insert(const T& val, size_t index) {
     if (i != index) {
         throw std::out_of_range("Index out of range");
     }
-    ArrayList<T>* newNode = new ArrayList<T>{val, prev->next};
+    ArrayList<T>* newNode = new ArrayList<T>(val, prev->next);
     prev->next = newNode;
 }
 
