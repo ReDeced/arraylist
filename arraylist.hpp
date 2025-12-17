@@ -77,6 +77,7 @@ class ArrayList {
     const_iterator cend() const;
 
     T& operator[](size_t index);
+    const T& operator[](size_t index) const;
 
     ~ArrayList();
 };

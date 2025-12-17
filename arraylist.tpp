@@ -94,6 +94,20 @@ T& ArrayList<T>::operator[](size_t index) {
 }
 
 template <typename T>
+const T& ArrayList<T>::operator[](size_t index) const {
+    const ArrayList<T>* current = next;
+    size_t i = 0;
+    while (current != nullptr && i < index) {
+        current = current->next;
+        ++i;
+    }
+    if (current == nullptr) {
+        throw std::out_of_range("Index out of range");
+    }
+    return current->value;
+}
+
+template <typename T>
 typename ArrayList<T>::iterator ArrayList<T>::begin() {
     return iterator(next);
 }
